@@ -5,118 +5,118 @@ project: rsna-knee
 order: 2
 ---
 
-This is Post 02 of the [RSNA Knee Imaging Playbook](/projects/rsna-knee/). **RSNA** is the Radiological Society of North America. The contest is [RSNA Knee Abnormality Detection](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection).
+*Written during the competition, before the results. [Post 04](/blog/rsna-knee/04-full-campaign/) tells how it turned out.*
 
-**EDA** means exploratory data analysis: looking carefully at the data *before* building a model. Here we only use the public **CSV** tables (comma-separated values: spreadsheet-like text files). We do not open the huge **DICOM** image folders yet (DICOM is the hospital scan file format).
+This is Post 02 of the [RSNA Knee Imaging Playbook](/projects/rsna-knee/). [Post 01](/blog/rsna-knee/01-imaging-playbook/) explains the competition and the 12 findings.
 
-All numbers below come from `notebooks/01_data_audits.py` run on local copies of `train.csv` and `train_series.csv`.
+**EDA** (exploratory data analysis) means looking carefully at the data before building a model. In this step I used only the public **CSV** tables (plain-text spreadsheets). I did not open the large DICOM image folders yet.
+
+All numbers below come from `notebooks/01_data_audits.py`, run on local copies of `train.csv` and `train_series.csv`.
 
 ---
 
 ## What one exam looks like
 
-In this contest, one training row is not one photo. It is one **study**: one scanning visit for one knee, identified by `StudyInstanceUID`.
+One training row is not one picture. It is one **study**: one scanning visit for one knee, identified by `StudyInstanceUID`. Each study contains several **series** (scan sequences), and each series has:
 
-Each study contains several **series** (scan sequences). Each series has:
-
-- a plane (view direction)
+- a plane (the direction the slices are cut in)
 - flags for fluid-sensitive imaging and fat suppression
 
-| Fact | Value from our audit |
+| Fact | Value from my audit |
 |---|---|
-| Train studies | 4,407 |
-| Train series | 24,371 |
+| Training studies | 4,407 |
+| Training series | 24,371 |
 | Series per study | min 3, mean 5.53, max 14 |
-| Expert-gold studies | 58 (1.32% of train) |
+| Studies with expert labels | 58 (1.32% of training) |
 
-So a typical exam is about five to six sequences, not one image. Any model that keeps only a tiny fixed crop of the exam is throwing most of the visit away on purpose.
+So a typical exam holds five to six scan sequences. A model that keeps only a small fixed crop of the exam throws most of the visit away.
 
 ---
 
-## Planes (view directions)
+## Planes
 
-**Plane** = which way the scanner cuts through the knee:
+The **plane** is the direction the scanner slices the knee (see the diagram in Post 01):
 
-- **Sagittal** = side view
-- **Coronal** = front view
-- **Axial** = top-down view
+- **Sagittal**: side view
+- **Coronal**: front view
+- **Axial**: top-down view
 
-![Train series by anatomical plane](/images/rsna-knee/eda_planes.png)
+![Training series by plane](/images/rsna-knee/eda_planes.png)
 
-| Plane | Series count | Share of all series |
+| Plane | Series | Share of all series |
 |---|---|---|
 | Sagittal | 9,864 | 40.5% |
 | Coronal | 8,609 | 35.3% |
 | Axial | 5,898 | 24.2% |
 
-More important than the mix: **every** train study has at least one Sagittal, one Coronal, and one Axial series (4,407 / 4,407 for each). So “hard labels” such as **ACL** (anterior cruciate ligament) are not failing because the side-view plane is missing from the metadata.
+More important than the mix: **every** training study has at least one sagittal, one coronal and one axial series (4,407 of 4,407 for each). So hard findings such as an ACL tear are not hard because the side view is missing.
 
 ---
 
 ## Fluid-sensitive and fat-suppression flags
 
-Two columns appear on every series row:
+Every series row carries two flags:
 
-- **Fluid_Sensitive**: sequence that makes fluid stand out
-- **Fat_Suppression**: technique that darkens fat so other tissue is clearer
+- **Fluid_Sensitive**: a sequence that makes fluid bright
+- **Fat_Suppression**: a technique that darkens fat so other tissue is clearer
 
-In this training CSV they are **always paired**:
+In the training table the two always appear together:
 
 - both 0 on 10,361 series
 - both 1 on 14,010 series
 - never one without the other
 
-For modeling, treat them as one combined style flag in this dataset, not as two independent switches.
+So for modelling they are one combined flag in this dataset, not two independent switches.
 
 ---
 
-## The 58 expert-gold exams
+## The 58 expert exams
 
-Only **58** training studies have all 12 labels filled by experts (~1.32% of train). Everyone else has empty label cells in `train.csv` and must be supervised later from reports (or left unused for supervised training).
+Only **58** training studies have all 12 findings labelled by experts (about 1.32% of training). Every other study has empty label cells in `train.csv`, so its labels have to come from the report.
 
-![Expert-gold positive rate for each of 12 labels](/images/rsna-knee/eda_gold_rates.png)
+![Share of the 58 expert exams with each finding](/images/rsna-knee/eda_gold_rates.png)
 
-Positive rate means: share of those 58 exams where the label is 1 (finding present). Examples from the chart:
+The chart shows the positive rate: the share of the 58 exams in which each finding is present. For example:
 
-- **Effusion** (extra joint fluid) is common in gold
-- **ACL** is about **41%** positive in gold
-- rarer labels such as **MCL** (medial collateral ligament) and fracture sit much lower
+- **Effusion** (extra joint fluid) is common.
+- **ACL tear** is present in about **41%**.
+- Rarer findings such as an **MCL** tear and fracture sit much lower.
 
-That ACL rate is a warning. Host and prior notes say report-based ACL rates in the wider corpus are closer to ~20%. The gold 58 are **not** a mini copy of “average” training exams. Use them as a ranking yardstick (full-58 **macro AUC**), not as a normal sample for probability calibration. **AUC** means area under the ROC curve (a ranking score); **macro** means average the 12 label AUCs.
+That ACL rate is a warning. The hosts' notes suggest report-based ACL rates across all training exams are closer to 20%. The 58 are not a small copy of the average training exam, so I used them to rank models (macro AUC on all 58, "gold-58"), not to calibrate probabilities.
 
-Host rule reminder: borderline / “on the fence” findings are graded **negative** (prefer fewer false alarms).
+A reminder of the hosts' rule: borderline findings are graded **negative**.
 
 ---
 
-## Train vs test (what we did not audit yet)
+## Training versus test
 
-This post audited **train** metadata only.
+This post audited the **training** tables only.
 
-| Split | What we have in this audit |
+| Split | What it contains |
 |---|---|
-| Train | Full `train.csv` + `train_series.csv` |
-| Public test CSV | Not used here; in the contest it is basically a tiny placeholder |
-| Hidden test | About 1,300 exams: images + series info, **no radiology reports** |
+| Training | Full `train.csv` and `train_series.csv`, with reports |
+| Public test file | A tiny placeholder; not used here |
+| Hidden test | About 1,300 exams: images and series information, **no reports** |
 
-So any system that needs report text at test time cannot ship. Labels from reports can only help **training**.
+So any system that needs report text at test time cannot be submitted. Reports can only help build training labels.
 
-We also did not run language detection on the `Report` column in this step. Multilingual reports (French, Turkish, and others) remain a Post 05 topic.
+I did not run language detection on the reports in this step. Post 01 describes the language mix; the label-building work comes up again in Post 04.
 
 ---
 
-## What this means for the greenfield plan
+## What this means for the plan
 
-1. **Structure is rich.** Every exam has all three planes and several series. A thin fixed cache such as “3 series × 12 slices” is a severe downsample, not a full exam reader.
-2. **ACL difficulty is not “missing sagittal.”** The side-view plane is present for every train study in metadata.
-3. **Expert labels are rare and skewed.** Lock a careful keep/kill rule on full-58 macro AUC; do not overfit tiny label edits to these 58 rows.
-4. **Next coding lever is sampling.** Post 03 / 04: build a first model path and an efficiency-aware plan for *which* series and slices to keep under the 9-hour submit limit.
+1. **The exams are rich.** Every exam has all three planes and several series. A fixed cache of 3 series × 12 slices is a heavy downsample, not a full reading of the exam.
+2. **ACL is not hard because the side view is missing.** Every training study has a sagittal series.
+3. **Expert labels are rare and skewed.** Keep a strict keep-or-kill rule on gold-58 macro AUC, and do not tune small label edits to these 58 rows.
+4. **The next lever is sampling.** [Post 03](/blog/rsna-knee/03-first-simple-models/) builds a first model and measures how much a thin sample of the exam can do.
 
 ---
 
 ## How to reproduce
 
 ```bash
-# from the repo root, with pandas + matplotlib installed
+# from the repo root, with pandas and matplotlib installed
 python notebooks/01_data_audits.py
 ```
 
@@ -126,13 +126,13 @@ Outputs:
 - `site/assets/eda_planes.png`
 - `site/assets/eda_gold_rates.png`
 
-Code lives in the public monorepo: [RSNA_Knee_Abnormality_Detection_Model](https://github.com/Girish011/RSNA_Knee_Abnormality_Detection_Model).
+The code is in the public repository: [RSNA_Knee_Abnormality_Detection_Model](https://github.com/Girish011/RSNA_Knee_Abnormality_Detection_Model).
 
 ---
 
 ## Attribution
 
-Series context: [Post 01: An Imaging Playbook for RSNA Knee Abnormality Detection](/blog/rsna-knee/01-imaging-playbook/).
+Series: [Post 01: An Imaging Playbook for RSNA Knee Abnormality Detection](/blog/rsna-knee/01-imaging-playbook/) · next: [Post 03](/blog/rsna-knee/03-first-simple-models/).
 
 Competition: [RSNA Knee Abnormality Detection](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection).
 

@@ -1,72 +1,74 @@
 ---
 title: "First Simple Models from Scratch"
-description: "A from-scratch baseline and an honest keep-or-kill ruler"
+description: "A from-scratch baseline, the ruler I measured it with, and a correction"
 project: rsna-knee
 order: 3
 ---
 
-This is Post 03 of the [RSNA Knee Imaging Playbook](/projects/rsna-knee/). **RSNA** is the Radiological Society of North America. The contest is [RSNA Knee Abnormality Detection](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection).
+*Written during the competition, before the results. [Post 04](/blog/rsna-knee/04-full-campaign/) tells how it turned out.*
 
-After [Post 02](/blog/rsna-knee/02-eda-problem-shape/) mapped the exam shape, we built a **greenfield** baseline: a new image path from scratch, not a restart of older thin-cache trials. The goal was not a leaderboard climb. It was a working train → cache → score loop with an honest keep-or-kill ruler.
+This is Post 03 of the [RSNA Knee Imaging Playbook](/projects/rsna-knee/). [Post 01](/blog/rsna-knee/01-imaging-playbook/) explains the competition and the 12 findings.
+
+After [Post 02](/blog/rsna-knee/02-eda-problem-shape/) mapped the shape of the exams, I built a **greenfield** baseline: a new image pipeline written from scratch, not a restart of my earlier trials. The goal was not a leaderboard climb. It was a working loop from image cache to trained model to score, measured with an honest keep-or-kill ruler.
+
+> **Correction.** The headline score below (0.728 on the 58 expert exams) was too high, as I found in mid-September. Some of the 58 expert exams were in the part of the data this model trained on, so it was partly graded on exams it had already seen. Scored properly, on predictions for exams each model had not trained on, the same recipe scored **0.614**, and three runs with different random seeds gave **0.592 ± 0.021**. The 0.592 figure is the one later posts use. The lessons in this post still hold; the score does not.
 
 ---
 
-## What “simple” means here
+## What "simple" means here
 
-**MRI** means magnetic resonance imaging (hospital soft-tissue scans). One contest row is one **study** (one scanning visit), not one photo. Each study has several **series** (scan sequences) in different **planes** (view directions: sagittal / side, coronal / front, axial / top-down).
+Each study has several **series** (scan sequences) cut in different **planes**: sagittal (side), coronal (front) and axial (top-down).
 
-Our first model, `gf_baseline_v0`, keeps only a small fixed crop of each exam:
+My first model, `gf_baseline_v0`, keeps only a small fixed sample of each exam:
 
 | Choice | Setting |
 |---|---|
-| Series | 1 Sagittal + 1 Coronal + 1 Axial (prefer fluid-sensitive) |
-| Slices per series | 12, center-biased |
-| Image size | 224 × 224 |
+| Series | 1 sagittal + 1 coronal + 1 axial (fluid-sensitive preferred) |
+| Slices per series | 12, taken near the centre |
+| Image size | 224 × 224 pixels |
 | Backbone | **DINOv2-S** (`dinov2_vits14`), frozen for all 5 epochs |
-| Teacher labels | temporary keyword weak set (`weak_labels_v1.csv`) |
-| Fold | fold 0 only (train 1,953 / val 496 studies with any weak label) |
-| Loss | masked binary cross-entropy; `pos_weight = 1.0` |
+| Training labels | A temporary keyword-based label set (`weak_labels_v1.csv`) |
+| Validation | Fold 0 only: 1,953 training and 496 validation studies with at least one label |
+| Loss | Masked binary cross-entropy, `pos_weight = 1.0` |
 
-**DINOv2** is a public vision transformer pretrained by Meta. **Frozen** means the backbone weights stay fixed; only a small prediction head learns. That keeps the first run cheap and stable.
+**DINOv2** is a public image model pretrained by Meta. The **backbone** is the pretrained part of the network that turns each slice into features. **Frozen** means its weights stay fixed and only a small prediction head on top learns. That keeps the first run cheap and stable.
 
-This is deliberately thin. Post 02 already showed every train study has all three planes and often five or more series. A 3×12×224 cache throws most of the visit away on purpose so we can measure a floor.
+This sample is deliberately thin. Post 02 showed that every training study has all three planes and often five or more series. A 3 × 12 × 224 cache throws most of the exam away, on purpose, to measure a floor.
 
-Config: `configs/gf_baseline_v0.yaml`. Cache Dataset: `girishbose/rsna-knee-cache-gf-v0` (4,407 studies). Training ran on Kaggle GPU kernel `girishbose/gf-baseline-v0-fold0` with machine shape `NvidiaTeslaT4`.
+The config is `configs/gf_baseline_v0.yaml`. The image cache is the Kaggle Dataset `girishbose/rsna-knee-cache-gf-v0` (4,407 studies). Training ran in the Kaggle GPU notebook `girishbose/gf-baseline-v0-fold0` on an NVIDIA T4.
 
 ---
 
 ## Two scores, one ruler
 
-**AUC** means area under the ROC curve (how well the model ranks true cases above false ones). **Macro AUC** averages the 12 label AUCs.
-
-| Yardstick | What it is | How we use it |
+| Yardstick | What it is | How I used it |
 |---|---|---|
-| Weak-val macro AUC | Score on fold-0 validation using report-derived weak labels | Smoke check only |
-| Full-58 gold macro AUC | Score on all 58 expert-labeled train studies | **Ship ruler** (keep/kill margin 0.005) |
+| Weak-label AUC | Macro AUC on the fold-0 validation studies, against the keyword labels | Smoke check only |
+| Gold-58 AUC | Macro AUC on the 58 expert-labelled training studies | The keep-or-kill ruler, with a margin of 0.005 |
 
-Weak labels and expert gold are different jobs. Weak-val can look tidy while gold (and later the public **LB**, leaderboard) tell a harsher story. We do not ship on weak-val alone. We also do not probe the public LB until a fuller **OOF** (out-of-fold: predictions on held-out folds) win clears this gold floor.
+Keyword labels and expert labels measure different things. The keyword score can look tidy while the expert score, and later the public leaderboard, tell a harsher story. So I did not ship on the keyword score alone. I also planned not to submit to the public leaderboard until a model trained on all five folds beat this floor on predictions for exams it had not seen (**out-of-fold**, or OOF, predictions).
 
-Host rule we keep in view: the submit notebook sees **images + series metadata only**. Radiology reports may help build training labels later. They must never be required at test time. Gated assets such as KneeCoT stay off the table.
+A rule I kept in view: the submitted notebook sees **images and series information only**. Reports can help build training labels, but must never be needed at test time.
 
 ---
 
-## Results (fold 0, Save Version)
+## Results (fold 0)
 
-Persisted run (kernel Save Version → Dataset `girishbose/rsna-knee-gf-v0-fold0`):
+The saved run (published as the Dataset `girishbose/rsna-knee-gf-v0-fold0`):
 
 | Metric | Value |
 |---|---|
-| Weak-val best macro AUC | **0.718** (epoch 4) |
-| Full-58 gold macro AUC | **0.728** |
-| Gold labels defined | all 12 |
+| Best weak-label macro AUC | **0.718** (epoch 4) |
+| Gold-58 macro AUC | **0.728** (too high: see the correction above) |
+| Findings with expert labels | all 12 |
 
-Weak-val by epoch on that run: 0.657 → 0.677 → 0.710 → 0.713 → **0.718**.
+Weak-label AUC by epoch: 0.657 → 0.677 → 0.710 → 0.713 → **0.718**.
 
-An earlier interactive session hit weak-val ≈ 0.742, but those weights were not saved. `/kaggle/working` does not survive a new session. Treat 0.718 / 0.728 as the official v0 numbers. Also: that interactive run and the Save Version did not share a fixed random seed, so the gap is not a clean ablation.
+An earlier interactive session reached a weak-label AUC of about 0.742, but its weights were not saved: Kaggle's working folder does not survive a new session. The two runs also used different random seeds, so the gap between them is not a clean comparison.
 
-![Per-label gold AUC for gf_baseline_v0 fold0](/images/rsna-knee/gf_v0_gold58_per_label.png)
+![Gold AUC per finding for gf_baseline_v0, fold 0](/images/rsna-knee/gf_v0_gold58_per_label.png)
 
-| Label | Gold AUC |
+| Finding | Gold AUC |
 |---|---|
 | Effusion | 0.903 |
 | Medial OA | 0.870 |
@@ -74,58 +76,56 @@ An earlier interactive session hit weak-val ≈ 0.742, but those weights were no
 | PF OA | 0.786 |
 | Lateral OA | 0.758 |
 | Fracture | 0.731 |
-| Baker's | 0.696 |
-| Medial Meniscus | 0.695 |
-| Lateral Meniscus | 0.665 |
+| Baker's cyst | 0.696 |
+| Medial meniscus | 0.695 |
+| Lateral meniscus | 0.665 |
 | ACL | 0.654 |
 | Contusion | 0.628 |
 | MCL | 0.560 |
 
-**OA** means osteoarthritis. **ACL** / **MCL** are the anterior and medial collateral ligaments. **PF** means patellofemoral.
-
-Pattern: fluid and OA-style labels already rank well. Ligament and trauma-style labels (MCL, Contusion, ACL) sit near the floor. That matches the Post 02 warning that hard labels are not “missing sagittal in the CSV.” The thin volume is a likelier bottleneck than plane coverage in metadata.
+These per-finding values share the same optimism as the headline score, but the order is still informative. Fluid and arthritis findings already rank well. Ligament and injury findings (MCL, contusion, ACL) sit near the bottom. That fits the Post 02 result that hard findings are not missing a plane: the thin sample is the likelier bottleneck.
 
 ---
 
-## What this run proved
+## What this run showed
 
-1. **The greenfield loop works end to end.** Series picks → resized cache → frozen DINOv2 head → weak smoke → full-58 gold score, with artifacts published as Kaggle Datasets.
-2. **A tiny exam crop already beats chance on gold.** Macro ≈ 0.728 on all 58 experts is a usable floor, not a finish line (public leaders sit near ~0.94).
-3. **Weak-val is not the ship score.** Official weak-val (0.718) and gold (0.728) sit close here; that will not always be true. Keep the ruler on gold.
-4. **Persist or it did not happen.** Interactive peaks without Save Version / Dataset publish are anecdotes.
+1. **The loop works end to end.** Series selection, resized cache, frozen DINOv2 with a small head, a keyword smoke check and a gold-58 score, with every artefact published as a Kaggle Dataset.
+2. **A tiny exam sample beats chance on the expert labels,** but by less than it first appeared (0.592, not 0.728). The public leaders sat near 0.94.
+3. **Check what the ruler has seen.** The 0.728 came from scoring a model on expert exams that were partly in its own training data. Only out-of-fold predictions give an honest gold-58 score.
+4. **Save it or it did not happen.** A peak in an interactive session that was never saved is an anecdote.
 
-What it did **not** prove: that 3×12×224 is enough; that frozen-S is the final backbone; that weak_v1 is the final teacher; or that fold 0 alone predicts public LB.
-
----
-
-## Next levers (for Post 04)
-
-Two honest axes from here:
-
-1. **Volume iterate** (series count, slices, resolution, careful unfreeze): attack image signal, especially ACL / MCL / Contusion.
-2. **Multi-fold same recipe**: turn fold 0 into a full OOF gold read before any public LB probe.
-
-We will pick one axis next and measure against this gold floor with the 0.005 margin. No public submit until an OOF win.
+What it did **not** show: that 3 × 12 × 224 is enough, that a frozen small backbone is the final choice, that the keyword labels are the final teacher, or that fold 0 alone predicts the public leaderboard.
 
 ---
 
-## Artifacts
+## What I planned next
 
-| Item | Slug / path |
+Two directions from here:
+
+1. **See more of the scan:** more series, more slices, higher resolution, and a careful unfreeze, aimed at ACL, MCL and contusion.
+2. **Run all five folds** of the same recipe to get an honest out-of-fold gold-58 score before any public submission.
+
+Post 04 tells what happened: the volume changes did not help, the honest score was 0.592, and in late September I changed course.
+
+---
+
+## Artefacts
+
+| Item | Name or path |
 |---|---|
 | Config | `configs/gf_baseline_v0.yaml` |
-| Cache | `girishbose/rsna-knee-cache-gf-v0` |
-| Code + labels meta | `girishbose/rsna-knee-gf-v0-meta` |
-| Fold0 checkpoint + gold metrics | `girishbose/rsna-knee-gf-v0-fold0` |
-| Train + gold kernel | `girishbose/gf-baseline-v0-fold0` |
+| Image cache | `girishbose/rsna-knee-cache-gf-v0` |
+| Code and label metadata | `girishbose/rsna-knee-gf-v0-meta` |
+| Fold-0 checkpoint and gold scores | `girishbose/rsna-knee-gf-v0-fold0` |
+| Training and scoring notebook | `girishbose/gf-baseline-v0-fold0` |
 
-Code lives in the public monorepo: [RSNA_Knee_Abnormality_Detection_Model](https://github.com/Girish011/RSNA_Knee_Abnormality_Detection_Model).
+The code is in the public repository: [RSNA_Knee_Abnormality_Detection_Model](https://github.com/Girish011/RSNA_Knee_Abnormality_Detection_Model).
 
 ---
 
 ## Attribution
 
-Series context: [Post 01](/blog/rsna-knee/01-imaging-playbook/) · [Post 02](/blog/rsna-knee/02-eda-problem-shape/) · next: [Post 04](/blog/rsna-knee/04-full-campaign/).
+Series: [Post 01](/blog/rsna-knee/01-imaging-playbook/) · [Post 02](/blog/rsna-knee/02-eda-problem-shape/) · next: [Post 04](/blog/rsna-knee/04-full-campaign/).
 
 Competition: [RSNA Knee Abnormality Detection](https://www.kaggle.com/competitions/rsna-knee-abnormality-detection).
 
