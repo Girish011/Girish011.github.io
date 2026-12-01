@@ -41,7 +41,7 @@ The **plane** is the direction the scanner slices the knee (see the diagram in P
 - **Coronal**: front view
 - **Axial**: top-down view
 
-![Training series by plane](/images/rsna-knee/eda_planes.png)
+![Training series by plane](/images/rsna-knee/charts/eda_planes.svg)
 
 | Plane | Series | Share of all series |
 |---|---|---|
@@ -74,7 +74,7 @@ So for modelling they are one combined flag in this dataset, not two independent
 
 Only **58** training studies have all 12 findings labelled by experts (about 1.32% of training). Every other study has empty label cells in `train.csv`, so its labels have to come from the report.
 
-![Share of the 58 expert exams with each finding](/images/rsna-knee/eda_gold_rates.png)
+![Share of the 58 expert exams with each finding](/images/rsna-knee/charts/eda_gold_rates.svg)
 
 The chart shows the positive rate: the share of the 58 exams in which each finding is present. For example:
 

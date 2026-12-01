@@ -40,7 +40,7 @@ This is Post 04 of the [RSNA Knee Imaging Playbook](/projects/rsna-knee/). Posts
 | Specialists for the weak findings | 12 to 22 Oct | 0.958 (no change) | gains too small to see at three decimals |
 | Private leaderboard | 23 Oct | **0.942** | the same as every copy of the public notebooks |
 
-![My 96 submissions over time](/images/rsna-knee/campaign_timeline.png)
+![My submissions over time](/images/rsna-knee/charts/campaign_timeline.svg)
 
 *Every scored submission at 0.90 or above. Probes that blank or reverse a column on purpose are left out. Blue dots are my own models with no public notebook inside; orange dots contain a public notebook.*
 
@@ -162,7 +162,7 @@ Of the 96 scored submissions, 55 came on or after 9 October, and 26 of those wer
 
 Across the campaign I launched **262 rented GPU pods that trained 359 models**, made **96 leaderboard submissions** and spent **about $300** on GPUs and LLM calls. The automated loop (Post 06) launched 133 of the pods; the rest came from my own scripts and by hand.
 
-![Where the rented GPUs went](/images/rsna-knee/search_loop_all_runs.png)
+![Where the rented GPUs went](/images/rsna-knee/charts/search_loop_all_runs.svg)
 
 *Pod launches by group, 24 September to 16 October, from the loop's activity log. One pod can train several models, such as the five folds of one recipe or two seeds. Pods that failed at start-up and were relaunched are counted each time.*
 

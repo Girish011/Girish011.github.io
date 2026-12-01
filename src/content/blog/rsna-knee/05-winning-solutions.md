@@ -24,7 +24,7 @@ This is Post 05 of the [RSNA Knee Imaging Playbook](/projects/rsna-knee/). [Post
 
 The gold-medal line was 0.954 private. The 0.958 public notebooks that most teams forked, including me, finished at 0.941 to 0.942.
 
-![Public to private scores](/images/rsna-knee/public_vs_private.png)
+![Public to private scores](/images/rsna-knee/charts/public_vs_private.svg)
 
 *The medal lines are private-leaderboard values. The winners' models lost 0.009 to 0.013 between the two leaderboards. The shared public stack lost 0.016.*
 
@@ -38,7 +38,7 @@ Every top write-up says the same thing in its first paragraph. Only 58 training 
 
 So the winners built new training labels by having an **LLM look at the MRI**, not just read the report.
 
-![Label quality ladder](/images/rsna-knee/label_quality_ladder.png)
+![Label quality ladder](/images/rsna-knee/charts/label_quality_ladder.svg)
 
 *Training-label quality on the 58 expert studies, as each team reported it. These scores are optimistic because teams also tuned on the 58, but the order is consistent across teams.*
 

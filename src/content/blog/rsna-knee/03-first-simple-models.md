@@ -66,7 +66,7 @@ Weak-label AUC by epoch: 0.657 → 0.677 → 0.710 → 0.713 → **0.718**.
 
 An earlier interactive session reached a weak-label AUC of about 0.742, but its weights were not saved: Kaggle's working folder does not survive a new session. The two runs also used different random seeds, so the gap between them is not a clean comparison.
 
-![Gold AUC per finding for gf_baseline_v0, fold 0](/images/rsna-knee/gf_v0_gold58_per_label.png)
+![Gold AUC per finding for gf_baseline_v0, fold 0](/images/rsna-knee/charts/gf_v0_gold58_per_label.svg)
 
 | Finding | Gold AUC |
 |---|---|

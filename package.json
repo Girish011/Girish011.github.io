@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "charts": "python3 scripts/charts/make_rsna_charts.py && rm -rf node_modules/.astro"
   },
   "dependencies": {
     "astro": "^5.14.0"

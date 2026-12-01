@@ -16,8 +16,13 @@
   --pen: #2450a6;
   --marker: #f4d35e;
   --marker-ink: #17322c;
-  --display: 'Bricolage Grotesque', 'Avenir Next', system-ui, sans-serif;
-  --text: 'Literata', Georgia, 'Iowan Old Style', serif;
+  /* Chart roles, checked for colour-blind separation and 3:1 contrast on --sheet. */
+  --c-mine: #2450a6;
+  --c-field: #c4501b;
+  --c-alt: #7b4fb0;
+  --c-neutral: #7a8781;
+  --display: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --rail: 16rem;
   --measure: 42rem;
   --cell: 24px;
@@ -34,6 +39,10 @@
     --pen: #9db8f2;
     --marker: #e8c547;
     --marker-ink: #18211e;
+    --c-mine: #5f8be8;
+    --c-field: #d9733d;
+    --c-alt: #9c7bd6;
+    --c-neutral: #7f8c86;
     color-scheme: dark;
   }
 }
@@ -47,6 +56,10 @@
   --pen: #9db8f2;
   --marker: #e8c547;
   --marker-ink: #18211e;
+  --c-mine: #5f8be8;
+  --c-field: #d9733d;
+  --c-alt: #9c7bd6;
+  --c-neutral: #7f8c86;
   color-scheme: dark;
 }
 
@@ -79,7 +92,7 @@ a:hover { text-decoration-thickness: 2px; }
   display: flex; flex-direction: column; gap: 40px;
   padding: 40px 28px 28px; border-right: 1px solid var(--grid-strong);
 }
-.name { font: 800 2rem/0.95 var(--display); letter-spacing: -0.03em; color: var(--ink); text-decoration: none; }
+.name { font: 700 2rem/0.95 var(--display); letter-spacing: -0.03em; color: var(--ink); text-decoration: none; }
 .name small { display: block; margin-top: 10px; font: 400 0.95rem/1.4 var(--text); font-style: italic; letter-spacing: 0; color: var(--graphite); }
 .index { list-style: none; margin: 0; padding: 0; font-family: var(--display); }
 .index li + li { margin-top: 2px; }
@@ -104,7 +117,7 @@ main { background: var(--sheet); padding: 64px clamp(20px, 6vw, 88px) 96px; min-
 
 /* Type: Bricolage for headings, Literata for reading. Scale ~1.25. */
 h1, h2, h3 { font-family: var(--display); color: var(--ink); line-height: 1.12; letter-spacing: -0.02em; }
-h1 { font-size: clamp(2.2rem, 4.5vw, 3.1rem); font-weight: 800; margin: 0 0 0.35em; }
+h1 { font-size: clamp(2.2rem, 4.5vw, 3.1rem); font-weight: 700; margin: 0 0 0.35em; }
 h2 { font-size: 1.6rem; font-weight: 700; margin: 2.2em 0 0.6em; }
 h3 { font-size: 1.25rem; font-weight: 700; margin: 1.8em 0 0.4em; }
 p { margin: 0 0 1em; }
@@ -117,7 +130,7 @@ p { margin: 0 0 1em; }
 
 /* Home */
 .hello { max-width: var(--measure); margin-bottom: 40px; }
-.hello h1 { font-size: clamp(1.9rem, 3.6vw, 2.7rem); line-height: 1.1; letter-spacing: -0.03em; max-width: 20em; margin-bottom: 0.5em; }
+.hello h1 { font-size: 1.2rem; font-weight: 600; line-height: 1.55; letter-spacing: 0; margin-bottom: 0.4em; }
 .hello p { font-size: 1.2rem; line-height: 1.55; margin: 0; color: var(--graphite); }
 
 .plot { margin: 0 0 64px; max-width: 54rem; }
@@ -159,7 +172,7 @@ p { margin: 0 0 1em; }
 .series { list-style: none; margin: 0; padding: 0; max-width: var(--measure); counter-reset: none; }
 .series li { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 16px; padding: 16px 0; border-top: 1px solid var(--grid); }
 .series li:first-child { border-top-color: var(--grid-strong); }
-.series .num { font: 800 1.9rem/1 var(--display); color: var(--grid-strong); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; padding-top: 2px; }
+.series .num { font: 700 1.9rem/1 var(--display); color: var(--grid-strong); font-variant-numeric: tabular-nums; letter-spacing: -0.03em; padding-top: 2px; }
 .series a { font: 700 1.15rem/1.35 var(--display); color: var(--ink); text-decoration: none; }
 .series a:hover { text-decoration: underline; text-decoration-color: var(--pen); }
 .series li:hover .num { color: var(--ink); }
@@ -196,6 +209,16 @@ p { margin: 0 0 1em; }
 .prose code { font: 0.85em ui-monospace, 'SF Mono', Menlo, monospace; background: var(--paper); padding: 1px 5px; }
 .prose pre { overflow-x: auto; padding: 16px; background: var(--paper); border-left: 3px solid var(--grid-strong); line-height: 1.5; }
 .prose pre code { background: none; padding: 0; }
+/* Charts: inlined SVGs drawn by scripts/charts/, on the same graph paper as the home-page plot. */
+.chart {
+  margin: 2em 0 0.8em; padding: 6px 8px 2px; border: 1px solid var(--grid-strong); overflow-x: auto;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+}
+.chart svg { display: block; width: 100%; min-width: 600px; height: auto; }
+.chart .mark:hover circle:last-child, .chart .mark:hover path { stroke: var(--ink) !important; stroke-width: 2 !important; }
+.chart + p > em:only-child { display: block; font-size: 0.95rem; line-height: 1.6; color: var(--graphite); }
 .prose hr { border: 0; height: var(--cell); margin: 2.5em 0; background-image: linear-gradient(90deg, var(--grid) 1px, transparent 1px); background-size: var(--cell) 100%; }
 
 .post-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: var(--measure); margin-top: 72px; padding-top: 24px; border-top: 2px solid var(--ink); }

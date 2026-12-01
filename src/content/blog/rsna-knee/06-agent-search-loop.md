@@ -40,7 +40,7 @@ This is Post 06 of the [RSNA Knee Imaging Playbook](/projects/rsna-knee/). [Post
 | What I kept | The experiment graph, the fixed protocol, judging labels one finding at a time, and the submission gate |
 | What I stopped | The fold-0 search on 29 September; the strategist on 2 October |
 
-![The search loop's training runs and dreams](/images/rsna-knee/search_loop_nodes.png)
+![The search loop's training runs and dreams](/images/rsna-knee/charts/search_loop_nodes.svg)
 
 *Each dot is one finished fold-0 experiment, placed by launch time and coloured by what it changed. The dashed line is the best dream blend of finished runs. Crosses are runs that failed.*
 

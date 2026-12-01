@@ -1,0 +1,916 @@
+{
+"submissions": [
+{
+"t": "2026-09-28 14:16",
+"pub": 0.92,
+"own": true
+},
+{
+"t": "2026-09-28 16:33",
+"pub": 0.92,
+"own": true
+},
+{
+"t": "2026-09-28 20:03",
+"pub": 0.941,
+"own": false
+},
+{
+"t": "2026-09-29 06:35",
+"pub": 0.943,
+"own": false
+},
+{
+"t": "2026-09-29 15:42",
+"pub": 0.943,
+"own": false
+},
+{
+"t": "2026-09-30 10:27",
+"pub": 0.944,
+"own": false
+},
+{
+"t": "2026-10-01 05:28",
+"pub": 0.944,
+"own": false
+},
+{
+"t": "2026-10-01 05:29",
+"pub": 0.944,
+"own": false
+},
+{
+"t": "2026-10-01 16:06",
+"pub": 0.944,
+"own": false
+},
+{
+"t": "2026-10-01 16:06",
+"pub": 0.945,
+"own": false
+},
+{
+"t": "2026-10-01 22:57",
+"pub": 0.944,
+"own": false
+},
+{
+"t": "2026-10-02 00:03",
+"pub": 0.944,
+"own": false
+},
+{
+"t": "2026-10-02 09:48",
+"pub": 0.944,
+"own": false
+},
+{
+"t": "2026-10-02 17:37",
+"pub": 0.945,
+"own": false
+},
+{
+"t": "2026-10-03 20:15",
+"pub": 0.928,
+"own": true
+},
+{
+"t": "2026-10-03 20:15",
+"pub": 0.932,
+"own": true
+},
+{
+"t": "2026-10-03 20:48",
+"pub": 0.929,
+"own": true
+},
+{
+"t": "2026-10-04 01:03",
+"pub": 0.933,
+"own": true
+},
+{
+"t": "2026-10-04 05:08",
+"pub": 0.943,
+"own": false
+},
+{
+"t": "2026-10-04 05:08",
+"pub": 0.944,
+"own": false
+},
+{
+"t": "2026-10-05 05:07",
+"pub": 0.944,
+"own": false
+},
+{
+"t": "2026-10-05 14:37",
+"pub": 0.944,
+"own": false
+},
+{
+"t": "2026-10-05 14:47",
+"pub": 0.944,
+"own": false
+},
+{
+"t": "2026-10-06 06:28",
+"pub": 0.944,
+"own": false
+},
+{
+"t": "2026-10-06 10:47",
+"pub": 0.944,
+"own": false
+},
+{
+"t": "2026-10-06 10:55",
+"pub": 0.939,
+"own": false
+},
+{
+"t": "2026-10-06 19:55",
+"pub": 0.936,
+"own": true
+},
+{
+"t": "2026-10-06 19:59",
+"pub": 0.935,
+"own": true
+},
+{
+"t": "2026-10-07 00:04",
+"pub": 0.937,
+"own": true
+},
+{
+"t": "2026-10-07 00:04",
+"pub": 0.934,
+"own": true
+},
+{
+"t": "2026-10-07 00:09",
+"pub": 0.935,
+"own": true
+},
+{
+"t": "2026-10-07 00:09",
+"pub": 0.935,
+"own": true
+},
+{
+"t": "2026-10-07 01:00",
+"pub": 0.935,
+"own": true
+},
+{
+"t": "2026-10-08 12:25",
+"pub": 0.944,
+"own": false
+},
+{
+"t": "2026-10-08 12:25",
+"pub": 0.942,
+"own": false
+},
+{
+"t": "2026-10-08 12:25",
+"pub": 0.944,
+"own": false
+},
+{
+"t": "2026-10-09 00:00",
+"pub": 0.938,
+"own": true
+},
+{
+"t": "2026-10-09 00:02",
+"pub": 0.95,
+"own": false
+},
+{
+"t": "2026-10-09 00:02",
+"pub": 0.95,
+"own": false
+},
+{
+"t": "2026-10-09 00:03",
+"pub": 0.95,
+"own": false
+},
+{
+"t": "2026-10-09 00:03",
+"pub": 0.95,
+"own": false
+},
+{
+"t": "2026-10-10 00:00",
+"pub": 0.935,
+"own": false
+},
+{
+"t": "2026-10-10 00:00",
+"pub": 0.95,
+"own": false
+},
+{
+"t": "2026-10-10 00:00",
+"pub": 0.95,
+"own": false
+},
+{
+"t": "2026-10-11 00:06",
+"pub": 0.929,
+"own": true
+},
+{
+"t": "2026-10-11 01:00",
+"pub": 0.95,
+"own": false
+},
+{
+"t": "2026-10-11 01:00",
+"pub": 0.93,
+"own": true
+},
+{
+"t": "2026-10-11 01:05",
+"pub": 0.95,
+"own": false
+},
+{
+"t": "2026-10-11 04:41",
+"pub": 0.948,
+"own": false
+},
+{
+"t": "2026-10-12 00:01",
+"pub": 0.95,
+"own": false
+},
+{
+"t": "2026-10-12 00:04",
+"pub": 0.939,
+"own": true
+},
+{
+"t": "2026-10-14 21:10",
+"pub": 0.954,
+"own": false
+},
+{
+"t": "2026-10-17 05:28",
+"pub": 0.956,
+"own": false
+},
+{
+"t": "2026-10-17 11:54",
+"pub": 0.958,
+"own": false
+},
+{
+"t": "2026-10-17 14:30",
+"pub": 0.958,
+"own": false
+},
+{
+"t": "2026-10-18 05:57",
+"pub": 0.958,
+"own": false
+},
+{
+"t": "2026-10-18 12:47",
+"pub": 0.958,
+"own": false
+},
+{
+"t": "2026-10-19 04:18",
+"pub": 0.958,
+"own": false
+},
+{
+"t": "2026-10-19 04:19",
+"pub": 0.958,
+"own": false
+},
+{
+"t": "2026-10-19 04:38",
+"pub": 0.943,
+"own": false
+},
+{
+"t": "2026-10-19 19:28",
+"pub": 0.957,
+"own": false
+},
+{
+"t": "2026-10-19 21:00",
+"pub": 0.958,
+"own": false
+},
+{
+"t": "2026-10-20 00:01",
+"pub": 0.957,
+"own": false
+},
+{
+"t": "2026-10-21 00:01",
+"pub": 0.958,
+"own": false
+},
+{
+"t": "2026-10-21 00:01",
+"pub": 0.957,
+"own": false
+},
+{
+"t": "2026-10-21 00:02",
+"pub": 0.958,
+"own": false
+},
+{
+"t": "2026-10-21 00:02",
+"pub": 0.958,
+"own": false
+},
+{
+"t": "2026-10-21 00:03",
+"pub": 0.958,
+"own": false
+},
+{
+"t": "2026-10-22 00:01",
+"pub": 0.958,
+"own": false
+},
+{
+"t": "2026-10-22 09:42",
+"pub": 0.958,
+"own": false
+}
+],
+"search_nodes": [
+{
+"created": 1790227738.819778,
+"kind": "online",
+"status": "done",
+"auc": 0.9214574726029158,
+"lb": null,
+"group": "base"
+},
+{
+"created": 1790248592.9747689,
+"kind": "online",
+"status": "done",
+"auc": 0.9259008810348472,
+"lb": null,
+"group": "labels"
+},
+{
+"created": 1790264233.501827,
+"kind": "dream",
+"status": "done",
+"auc": 0.9288754687929305,
+"lb": null,
+"group": null
+},
+{
+"created": 1790266218.2560482,
+"kind": "online",
+"status": "done",
+"auc": 0.9233180336046058,
+"lb": null,
+"group": "labels"
+},
+{
+"created": 1790297085.036814,
+"kind": "dream",
+"status": "done",
+"auc": 0.930634722442312,
+"lb": null,
+"group": null
+},
+{
+"created": 1790297085.054966,
+"kind": "dream",
+"status": "done",
+"auc": 0.9281779799476747,
+"lb": null,
+"group": null
+},
+{
+"created": 1790304996.871011,
+"kind": "online",
+"status": "failed",
+"auc": null,
+"lb": null,
+"group": null
+},
+{
+"created": 1790318520.236647,
+"kind": "online",
+"status": "done",
+"auc": 0.920482847470085,
+"lb": null,
+"group": "input"
+},
+{
+"created": 1790373473.6305752,
+"kind": "dream",
+"status": "done",
+"auc": 0.9302774107712115,
+"lb": null,
+"group": null
+},
+{
+"created": 1790373473.648706,
+"kind": "dream",
+"status": "done",
+"auc": 0.9303751400693628,
+"lb": null,
+"group": null
+},
+{
+"created": 1790373473.6663911,
+"kind": "dream",
+"status": "done",
+"auc": 0.9277000377928689,
+"lb": null,
+"group": null
+},
+{
+"created": 1790397615.104031,
+"kind": "online",
+"status": "done",
+"auc": 0.9268101326247161,
+"lb": null,
+"group": "labels"
+},
+{
+"created": 1790408023.225205,
+"kind": "dream",
+"status": "done",
+"auc": 0.9322523593359926,
+"lb": null,
+"group": null
+},
+{
+"created": 1790408023.2434728,
+"kind": "dream",
+"status": "done",
+"auc": 0.9324747480063039,
+"lb": null,
+"group": null
+},
+{
+"created": 1790408023.261069,
+"kind": "dream",
+"status": "done",
+"auc": 0.9303649406031761,
+"lb": null,
+"group": null
+},
+{
+"created": 1790408027.32771,
+"kind": "online",
+"status": "done",
+"auc": 0.9312500071938971,
+"lb": null,
+"group": "labels"
+},
+{
+"created": 1790424426.310563,
+"kind": "dream",
+"status": "done",
+"auc": 0.9338163579466712,
+"lb": null,
+"group": null
+},
+{
+"created": 1790424426.328995,
+"kind": "dream",
+"status": "done",
+"auc": 0.9351221155762878,
+"lb": null,
+"group": null
+},
+{
+"created": 1790424426.3466098,
+"kind": "dream",
+"status": "done",
+"auc": 0.9342663221556581,
+"lb": null,
+"group": null
+},
+{
+"created": 1790424427.7226398,
+"kind": "online",
+"status": "done",
+"auc": 0.9249714170747741,
+"lb": null,
+"group": "labels"
+},
+{
+"created": 1790445020.5802739,
+"kind": "dream",
+"status": "done",
+"auc": 0.9334917713942589,
+"lb": null,
+"group": null
+},
+{
+"created": 1790445020.5981572,
+"kind": "dream",
+"status": "done",
+"auc": 0.9305783753690391,
+"lb": null,
+"group": null
+},
+{
+"created": 1790445020.6160798,
+"kind": "dream",
+"status": "done",
+"auc": 0.9325440253157221,
+"lb": null,
+"group": null
+},
+{
+"created": 1790445021.903818,
+"kind": "online",
+"status": "failed",
+"auc": null,
+"lb": null,
+"group": null
+},
+{
+"created": 1790450387.7027378,
+"kind": "online",
+"status": "failed",
+"auc": null,
+"lb": null,
+"group": null
+},
+{
+"created": 1790452999.447861,
+"kind": "online",
+"status": "failed",
+"auc": null,
+"lb": null,
+"group": null
+},
+{
+"created": 1790458050.226586,
+"kind": "online",
+"status": "done",
+"auc": 0.9343752782641689,
+"lb": null,
+"group": "input"
+},
+{
+"created": 1790466342.496681,
+"kind": "dream",
+"status": "done",
+"auc": 0.9365413935779284,
+"lb": null,
+"group": null
+},
+{
+"created": 1790466342.517075,
+"kind": "dream",
+"status": "done",
+"auc": 0.9345743423006708,
+"lb": null,
+"group": null
+},
+{
+"created": 1790466342.538914,
+"kind": "dream",
+"status": "done",
+"auc": 0.9357977874799261,
+"lb": null,
+"group": null
+},
+{
+"created": 1790466372.791614,
+"kind": "online",
+"status": "failed",
+"auc": null,
+"lb": null,
+"group": null
+},
+{
+"created": 1790473541.445837,
+"kind": "online",
+"status": "failed",
+"auc": null,
+"lb": null,
+"group": null
+},
+{
+"created": 1790478648.939858,
+"kind": "online",
+"status": "done",
+"auc": 0.9331894943226753,
+"lb": null,
+"group": "hparams"
+},
+{
+"created": 1790491387.018323,
+"kind": "dream",
+"status": "done",
+"auc": 0.9357646853473643,
+"lb": null,
+"group": null
+},
+{
+"created": 1790491387.036971,
+"kind": "dream",
+"status": "done",
+"auc": 0.9361402862482957,
+"lb": null,
+"group": null
+},
+{
+"created": 1790491387.05484,
+"kind": "dream",
+"status": "done",
+"auc": 0.9338802367461362,
+"lb": null,
+"group": null
+},
+{
+"created": 1790491431.984694,
+"kind": "online",
+"status": "failed",
+"auc": null,
+"lb": null,
+"group": null
+},
+{
+"created": 1790493535.746371,
+"kind": "online",
+"status": "done",
+"auc": 0.9249695460106842,
+"lb": null,
+"group": "hparams"
+},
+{
+"created": 1790506951.16767,
+"kind": "online",
+"status": "failed",
+"auc": null,
+"lb": null,
+"group": null
+},
+{
+"created": 1790510232.694908,
+"kind": "online",
+"status": "failed",
+"auc": null,
+"lb": null,
+"group": null
+},
+{
+"created": 1790516856.007966,
+"kind": "online",
+"status": "failed",
+"auc": null,
+"lb": null,
+"group": null
+},
+{
+"created": 1790518355.274925,
+"kind": "online",
+"status": "failed",
+"auc": null,
+"lb": null,
+"group": null
+},
+{
+"created": 1790523358.4813812,
+"kind": "online",
+"status": "failed",
+"auc": null,
+"lb": null,
+"group": null
+},
+{
+"created": 1790527917.729096,
+"kind": "online",
+"status": "failed",
+"auc": null,
+"lb": null,
+"group": null
+},
+{
+"created": 1790534226.129323,
+"kind": "online",
+"status": "failed",
+"auc": null,
+"lb": null,
+"group": null
+},
+{
+"created": 1790538703.307628,
+"kind": "dream",
+"status": "done",
+"auc": 0.9374003406618906,
+"lb": null,
+"group": null
+},
+{
+"created": 1790538740.070522,
+"kind": "online",
+"status": "done",
+"auc": 0.9333452880818428,
+"lb": null,
+"group": "hparams"
+},
+{
+"created": 1790551951.109306,
+"kind": "dream",
+"status": "done",
+"auc": 0.9357925752474872,
+"lb": null,
+"group": null
+},
+{
+"created": 1790551951.1275468,
+"kind": "dream",
+"status": "done",
+"auc": 0.9351395980371048,
+"lb": null,
+"group": null
+},
+{
+"created": 1790551951.145634,
+"kind": "dream",
+"status": "done",
+"auc": 0.935905950607507,
+"lb": null,
+"group": null
+},
+{
+"created": 1790559351.164633,
+"kind": "dream",
+"status": "done",
+"auc": 0.9377839640196073,
+"lb": null,
+"group": null
+},
+{
+"created": 1790559401.8695328,
+"kind": "online",
+"status": "done",
+"auc": 0.9366017674609183,
+"lb": 0.92,
+"group": "hparams"
+},
+{
+"created": 1790586021.8719602,
+"kind": "dream",
+"status": "done",
+"auc": 0.9376343202329721,
+"lb": null,
+"group": null
+},
+{
+"created": 1790586021.8907158,
+"kind": "dream",
+"status": "done",
+"auc": 0.9374130932689863,
+"lb": null,
+"group": null
+},
+{
+"created": 1790586021.908588,
+"kind": "dream",
+"status": "done",
+"auc": 0.9373709752815933,
+"lb": null,
+"group": null
+},
+{
+"created": 1790586021.963975,
+"kind": "dream",
+"status": "done",
+"auc": 0.9377749669633412,
+"lb": null,
+"group": null
+},
+{
+"created": 1790586075.400967,
+"kind": "online",
+"status": "failed",
+"auc": null,
+"lb": null,
+"group": null
+},
+{
+"created": 1790605883.856108,
+"kind": "online",
+"status": "done",
+"auc": 0.9342087851811355,
+"lb": null,
+"group": "hparams"
+},
+{
+"created": 1790615656.01681,
+"kind": "dream",
+"status": "done",
+"auc": 0.9382508509748613,
+"lb": null,
+"group": null
+},
+{
+"created": 1790615656.03523,
+"kind": "dream",
+"status": "done",
+"auc": 0.9367501684020563,
+"lb": null,
+"group": null
+},
+{
+"created": 1790615656.053699,
+"kind": "dream",
+"status": "done",
+"auc": 0.9359936289749123,
+"lb": null,
+"group": null
+},
+{
+"created": 1790615656.108947,
+"kind": "dream",
+"status": "done",
+"auc": 0.9391437984828653,
+"lb": null,
+"group": null
+},
+{
+"created": 1790615733.872364,
+"kind": "online",
+"status": "done",
+"auc": 0.9199715980067342,
+"lb": null,
+"group": "hparams"
+},
+{
+"created": 1790633062.137013,
+"kind": "online",
+"status": "failed",
+"auc": null,
+"lb": null,
+"group": null
+},
+{
+"created": 1790684989.923845,
+"kind": "online",
+"status": "done",
+"auc": 0.9361865346563941,
+"lb": null,
+"group": "labels"
+},
+{
+"created": 1790694074.030968,
+"kind": "dream",
+"status": "done",
+"auc": 0.9391116321808916,
+"lb": null,
+"group": null
+},
+{
+"created": 1790694074.048558,
+"kind": "dream",
+"status": "done",
+"auc": 0.9374754796392392,
+"lb": null,
+"group": null
+},
+{
+"created": 1790694074.065613,
+"kind": "dream",
+"status": "done",
+"auc": 0.9379165624215049,
+"lb": null,
+"group": null
+},
+{
+"created": 1790694074.1187,
+"kind": "dream",
+"status": "done",
+"auc": 0.9407363967216841,
+"lb": null,
+"group": null
+},
+{
+"created": 1790746452.791109,
+"kind": "online",
+"status": "pending",
+"auc": null,
+"lb": null,
+"group": null
+}
+]
+}
