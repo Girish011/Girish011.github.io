@@ -6,7 +6,6 @@ const projects = (await getCollection('projects')).sort((a, b) => a.data.order -
 <Base title="Projects">
   <header class="page-head">
     <h1>Projects</h1>
-    <p class="deck">What I built, when, and where the write-up is.</p>
   </header>
   {projects.length === 0 ? <p class="empty">Projects will be listed here.</p> :
     <ul class="entries">
