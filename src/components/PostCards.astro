@@ -1,19 +1,17 @@
 ---
-import { getCollection, type CollectionEntry } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
 
 interface Props { posts: CollectionEntry<'blog'>[] }
 const { posts } = Astro.props;
-const projects = await getCollection('projects');
-const tag = (id: string) => projects.find((p) => p.id === id)?.data.tags[0];
+const total = (id: string) => posts.filter((p) => p.data.project === id).length;
 
-// The first chart in a post becomes its thumbnail; posts without one get their part number.
+// The first chart in a post becomes its thumbnail, pinned to graph paper; posts without one get their part number.
 const thumb = (body = '') => body.match(/\]\((\/images\/[^/]+\/charts\/[\w-]+\.svg)\)/)?.[1];
 const minutes = (body = '') => Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 230));
 ---
 <ul class="cards">
   {posts.map((p) => {
     const img = thumb(p.body);
-    const t = tag(p.data.project);
     return (
       <li class="card">
         <a class="thumb" href={`/blog/${p.id}/`} tabindex="-1" aria-hidden="true">
@@ -22,9 +20,7 @@ const minutes = (body = '') => Math.max(1, Math.round(body.split(/\s+/).filter(B
         <div>
           <h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
           <p class="card-meta">
-            <span>Part {p.data.order}</span>
-            <span>{minutes(p.body)} min read</span>
-            {t && <span class="chip">{t}</span>}
+            Part {p.data.order} of {total(p.data.project)}, {minutes(p.body)} min read
           </p>
           <p class="card-sum">{p.data.description}</p>
         </div>
