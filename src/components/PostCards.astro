@@ -1,12 +1,18 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { readFileSync } from 'node:fs';
 
 interface Props { posts: CollectionEntry<'blog'>[] }
 const { posts } = Astro.props;
 const total = (id: string) => posts.filter((p) => p.data.project === id).length;
 
-// The first chart in a post becomes its thumbnail, pinned to graph paper; posts without one get their part number.
+// The first chart in a post becomes its thumbnail, drawn small; posts without one get their part number.
 const thumb = (body = '') => body.match(/\]\((\/images\/[^/]+\/charts\/[\w-]+\.svg)\)/)?.[1];
+// Inlined (not <img>) so the thumbnail takes the site's colours; cropped to its top-left corner.
+const svg = (src: string) =>
+  readFileSync(`${process.cwd()}/public${src}`, "utf8")
+    .replace('<svg ', '<svg preserveAspectRatio="xMinYMin slice" aria-hidden="true" focusable="false" ')
+    .replace(/<title>[\s\S]*?<\/title>/g, '');
 const minutes = (body = '') => Math.max(1, Math.round(body.split(/\s+/).filter(Boolean).length / 230));
 ---
 <ul class="cards">
@@ -15,7 +21,7 @@ const minutes = (body = '') => Math.max(1, Math.round(body.split(/\s+/).filter(B
     return (
       <li class="card">
         <a class="thumb" href={`/blog/${p.id}/`} tabindex="-1" aria-hidden="true">
-          {img ? <img src={img} alt="" loading="lazy" decoding="async" /> : <span class="thumb-num">{String(p.data.order).padStart(2, '0')}</span>}
+          {img ? <Fragment set:html={svg(img)} /> : <span class="thumb-num">{String(p.data.order).padStart(2, '0')}</span>}
         </a>
         <div>
           <h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3>

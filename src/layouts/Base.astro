@@ -25,8 +25,8 @@ const full = title === 'Girish' ? 'Girish, AI/ML engineer' : `${title} | Girish`
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f7f9f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#1d2723" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0f1013" media="(prefers-color-scheme: dark)" />
     <title>{full}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -63,8 +63,10 @@ const full = title === 'Girish' ? 'Girish, AI/ML engineer' : `${title} | Girish`
         const root = document.documentElement;
         const btn = document.querySelector('.theme-toggle');
         const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-        const label = () => { btn.textContent = isDark() ? 'Light' : 'Dark'; btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode'); };
-        root.dataset.theme = isDark() ? 'dark' : 'light';
+        const label = () => {
+          btn.textContent = isDark() ? 'Light' : 'Dark';
+          btn.setAttribute('aria-label', isDark() ? 'Switch to light mode' : 'Switch to dark mode');
+        };
         label();
         btn.addEventListener('click', () => {
           const next = isDark() ? 'light' : 'dark';

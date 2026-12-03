@@ -43,11 +43,17 @@ const probeX = Math.max(...probes.map((s) => x(s.d)));
 ---
 <Base title="Girish" description="Girish builds AI and machine-learning systems, from models to LLM agents, and writes up what worked and what did not.">
   <section class="hero">
-    <h1><span>Girish</span></h1>
-    <p class="role">AI/ML engineer: models, agents and evaluation. <a href="https://github.com/Girish011">GitHub</a></p>
+    <h1>Girish</h1>
+    <p class="role">AI/ML engineer: models, agents and evaluation.</p>
+    <p class="hero-links"><a href="/projects/">Projects</a><a href="/blog/">Writing</a><a href="https://github.com/Girish011">GitHub</a></p>
   </section>
 
-  <figure class="plot banner">
+  <section class="intro">
+    <p>I build AI and machine-learning systems end to end, from raw data to evaluated results. That covers models, LLM agents and the experiments that test them.</p>
+    <p>Each project here is documented in full: the method, the numbers, and what I would do differently next time.</p>
+  </section>
+
+  <figure class="plot">
     <div class="plot-frame graph">
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="plot-cap">
         {yticks.map((v) => (
@@ -73,18 +79,20 @@ const probeX = Math.max(...probes.map((s) => x(s.d)));
     </div>
     <script is:inline>
       // On narrow screens the plot scrolls sideways; open it on the finish, where the results are.
-      (function () { const f = document.currentScript.previousElementSibling; f.scrollLeft = f.scrollWidth; })();
+      // The best-score line draws itself when the plot first scrolls into view.
+      (function () {
+        const f = document.currentScript.previousElementSibling;
+        f.scrollLeft = f.scrollWidth;
+        const fig = f.parentElement;
+        if (!('IntersectionObserver' in window)) { fig.classList.add('seen'); return; }
+        const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { fig.classList.add('seen'); io.disconnect(); } }, { threshold: 0.4 });
+        io.observe(fig);
+      })();
     </script>
     <figcaption id="plot-cap">
       All {subs.length} scored submissions to the RSNA knee MRI competition, 27 August to 22 October 2026. Each dot is one submission. The line is the best public score so far. The low cluster is {probes.length} deliberate probes that scored one label at a time. The final model scored <span class="hl">0.942 on the private leaderboard</span>. <a href="/blog/rsna-knee/04-full-campaign/">How the campaign went</a>
     </figcaption>
   </figure>
-
-
-  <section class="intro">
-    <p>I build AI and machine-learning systems end to end, from raw data to evaluated results. That covers models, LLM agents and the experiments that test them.</p>
-    <p>Each project here is documented in full: the method, the numbers, and what I would do differently next time.</p>
-  </section>
 
   <hr class="rule" />
 
